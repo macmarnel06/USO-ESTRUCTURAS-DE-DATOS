@@ -1,0 +1,63 @@
+# =========================
+# Sistema de Inventario
+# Marielos Marroquin 
+# 25499
+# =========================
+
+# Inventario: producto => (precio, cantidad)
+inventario = Dict(
+    "Laptop" => (1200, 5),
+    "Mouse" => (25, 20),
+    "Monitor" => (300, 10)
+)
+
+# Función para mostrar inventario
+function mostrar_inventario(inv)
+    println("\n--- Inventario Actual ---")
+    for (producto, (precio, cantidad)) in inv
+        println("Producto: $producto | Precio: $precio | Cantidad: $cantidad")
+    end
+end
+
+# Función para calcular valor total del inventario
+function valor_total(inv)
+    total = 0
+    for (producto, (precio, cantidad)) in inv
+        total += precio * cantidad
+    end
+    return total
+end
+
+# Función para vender productos
+function vender_producto!(inv, producto, cantidad_vendida)
+    if haskey(inv, producto)
+        precio, cantidad = inv[producto]
+
+        if cantidad >= cantidad_vendida
+            inv[producto] = (precio, cantidad - cantidad_vendida)
+            println("Venta realizada de $cantidad_vendida $producto(s)")
+        else
+            println("No hay suficiente stock de $producto")
+        end
+    else
+        println("Producto no existe")
+    end
+end
+
+# Programa principal
+function main()
+    mostrar_inventario(inventario)
+
+    println("\nValor total del inventario: ", valor_total(inventario))
+
+    # Simular ventas
+    vender_producto!(inventario, "Laptop", 2)
+    vender_producto!(inventario, "Mouse", 5)
+
+    mostrar_inventario(inventario)
+
+    println("\nNuevo valor total: ", valor_total(inventario))
+end
+
+# Ejecutar
+main()
